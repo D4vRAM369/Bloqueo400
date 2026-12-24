@@ -67,7 +67,12 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        BrandMark(32.dp)
+                        Text(stringResource(R.string.app_name), Modifier.padding(start = 12.dp))
+                    }
+                },
                 actions = {
                     IconButton(onClick = onOpenHelp) {
                         Icon(painterResource(R.drawable.ic_info), stringResource(R.string.help_title))

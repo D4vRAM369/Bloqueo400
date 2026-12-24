@@ -95,4 +95,4 @@ Bloqueo400 es gratis. Si te ahorra llamadas, puedes invitarme a un café en [Buy
 
 ## Licencia
 
-[GPL-3.0](LICENSE). Los iconos de marcas proceden de [Simple Icons](https://simpleicons.org) y pertenecen a sus propietarios.
+[GPL-3.0](LICENSE). Los iconos de marcas proceden de [Simple Icons](https://simpleicons.org) y pertenecen a sus propietarios. El nombre del arranque usa [Lilita One](https://fonts.google.com/specimen/Lilita+One), de Juan Montoreano (OFL 1.1).

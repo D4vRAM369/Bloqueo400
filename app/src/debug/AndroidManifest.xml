@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- Test builds share the phone with the signed app, so the launcher must tell them apart. -->
+    <application android:label="Bloqueo400 (prueba)" tools:replace="android:label" tools:ignore="HardcodedText"/>
+</manifest>

@@ -65,5 +65,5 @@
     <string name="link_buymeacoffee" translatable="false">Buy Me a Coffee</string>
     <string name="link_kofi" translatable="false">Ko-fi</string>
     <string name="link_no_app">No hay ninguna app para abrir el enlace</string>
-    <string name="version_author">Bloqueo400 %1$s · hecho por D4vRAM369</string>
+    <string name="version_author">Versión %1$s · hecho por D4vRAM369</string>
 </resources>

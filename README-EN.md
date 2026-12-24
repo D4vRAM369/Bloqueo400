@@ -95,4 +95,4 @@ Bloqueo400 is free. If it saves you some calls, you can buy me a coffee on [Buy 
 
 ## License
 
-[GPL-3.0](LICENSE). Brand icons come from [Simple Icons](https://simpleicons.org) and belong to their owners.
+[GPL-3.0](LICENSE). Brand icons come from [Simple Icons](https://simpleicons.org) and belong to their owners. The name on the splash screen uses [Lilita One](https://fonts.google.com/specimen/Lilita+One) by Juan Montoreano (OFL 1.1).
