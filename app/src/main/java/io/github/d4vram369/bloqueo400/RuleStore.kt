@@ -8,6 +8,10 @@ class RuleStore(context: Context) {
         get() = prefs.getBoolean("enabled", true)
         set(value) { prefs.edit().putBoolean("enabled", value).apply() }
     var prefixes: Set<String>
-        get() = prefs.getStringSet("prefixes", setOf("400"))!!.toSet()
+        get() = try {
+            prefs.getStringSet("prefixes", DEFAULT_RULES)!!.toSet()
+        } catch (_: ClassCastException) { DEFAULT_RULES }
         set(value) { prefs.edit().putStringSet("prefixes", value.toSet()).apply() }
+
+    private companion object { val DEFAULT_RULES = setOf("400") }
 }
