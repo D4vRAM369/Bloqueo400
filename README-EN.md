@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner-socialpreview-bloqueo400-1280x640.jpg" width="800" alt="Bloqueo400: a hammer smashes the number 400. Block spam calls by prefix, no Internet permission, no ads, open source">
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Bloqueo400 icon: a hammer hitting the number 400">
 
 # Bloqueo400
 

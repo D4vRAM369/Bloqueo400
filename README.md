@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner-socialpreview-bloqueo400-1280x640.jpg" width="800" alt="Bloqueo400: un martillo rompe el número 400. Bloquea llamadas spam por prefijo, sin permiso de Internet, sin anuncios y de código abierto">
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Icono de Bloqueo400: un martillo golpea el número 400">
 
 # Bloqueo400
 
