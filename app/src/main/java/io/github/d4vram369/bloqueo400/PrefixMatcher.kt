@@ -1,0 +1,35 @@
+package io.github.d4vram369.bloqueo400
+
+/** Local rules apply only to nine-digit Spanish numbers. International rules start with +. */
+object PrefixMatcher {
+    private fun compact(value: String): String? {
+        val clean = value.filterNot { it.isWhitespace() || it in "()- ." }
+        return clean.takeIf { it.matches(Regex("\\+?[0-9]+")) }
+    }
+    fun rule(value: String): String? {
+        val clean = compact(value) ?: return null
+        val normalized = if (clean.startsWith("00")) "+" + clean.drop(2) else clean
+        return normalized.takeIf {
+            if (it.startsWith("+")) it.length in 3..16 && it[1] != '0'
+            else it.length in 3..9 && it[0] != '0'
+        }
+    }
+    fun matches(number: String?, prefixes: Set<String>): Boolean {
+        val clean = number?.let(::compact) ?: return false
+        val international = if (clean.startsWith("00")) "+" + clean.drop(2) else clean
+        if (international.startsWith("+") &&
+            (international.length !in 3..16 || international[1] == '0')) return false
+        val national = when {
+            international.startsWith("+34") && international.length == 12 -> international.drop(3)
+            !international.startsWith("+") && international.length == 9 -> international
+            else -> null
+        }
+        return prefixes.any { prefix ->
+            rule(prefix) == prefix && if (prefix.startsWith("+")) {
+                val canonical = if (international.startsWith("+")) international
+                    else national?.let { "+34$it" }
+                canonical?.startsWith(prefix) == true
+            } else national?.startsWith(prefix) == true
+        }
+    }
+}

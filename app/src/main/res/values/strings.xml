@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Bloqueo400</string>
+    <string name="message_2">Decide qué llamadas recibes. Tus reglas se guardan solo en este dispositivo.</string>
+    <string name="message_3">Autorizar filtro de llamadas</string>
+    <string name="message_4">El dispositivo no permite elegir el filtro.</string>
+    <string name="message_5">El dispositivo no ofrece el rol de filtro de llamadas.</string>
+    <string name="message_6">Activar mis reglas</string>
+    <string name="message_7">Prefijos bloqueados</string>
+    <string name="message_8">Sin +: prefijos de España (3–9 cifras). Con +: prefijo internacional. Ejemplo: 400 o +34400. Elimina reglas amplias si bloquean llamadas que necesitas.</string>
+    <string name="message_9">Añadir prefijo</string>
+    <string name="message_10">Añadir</string>
+    <string name="message_11">Usa 3–9 cifras o + y un prefijo internacional.</string>
+    <string name="message_12">Máximo 100 reglas.</string>
+    <string name="message_13">Probar un número</string>
+    <string name="message_14">+34 400 123 456</string>
+    <string name="message_15">Comprobar reglas</string>
+    <string name="message_16">Coincide con una regla. Solo se rechazará si el filtro está autorizado y activado y Android entrega la llamada.</string>
+    <string name="message_17">No coincide: las reglas permitirían este número.</string>
+    <string name="message_18">Límites: Android no entrega contactos guardados sin permiso de contactos, ni ciertos números ocultos o protegidos. No se filtran llamadas de WhatsApp u otras apps. El identificador puede estar suplantado. La prueba anterior no simula una llamada real.</string>
+    <string name="message_19">Pendiente: autoriza esta app como filtro de llamadas.</string>
+    <string name="message_20">Autorizada · reglas desactivadas</string>
+    <string name="message_21">Filtro autorizado · reglas activadas</string>
+    <string name="message_22">Sin reglas: todas las llamadas se permiten.</string>
+    <string name="remove_prefix">Eliminar %1$s</string>
+    <string name="remove_prefix_accessible">Eliminar prefijo %1$s</string>
+</resources>

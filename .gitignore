@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+local.properties
+**/build/
+*.iml
+.idea/
+docs/
+.superpowers/
+keystore.properties
+*.jks
+*.keystore
+.omc/
