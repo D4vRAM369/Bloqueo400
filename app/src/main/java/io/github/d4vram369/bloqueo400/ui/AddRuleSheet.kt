@@ -52,7 +52,7 @@ fun AddRuleSheet(existing: Set<String>, onAdd: (String) -> Unit, onDismiss: () -
                     when {
                         error != null -> Text(stringResource(error))
                         check is NewRule.Valid && ruleKind(check.rule) == RuleKind.NUMBER ->
-                            Text(stringResource(R.string.add_blocks_number))
+                            Text(stringResource(R.string.add_blocks_number) + ". " + stringResource(R.string.contact_note))
                         check is NewRule.Valid ->
                             Text(stringResource(R.string.add_blocks_pattern, blockedPattern(check.rule)))
                     }

@@ -232,8 +232,11 @@ private fun NumberTester(status: FilterStatus, rules: Set<String>) {
                             },
                             color = if (rule != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                         )
-                        if (rule != null && status != FilterStatus.PROTECTED) Text(
-                            stringResource(R.string.test_inactive),
+                        // Android never asks the filter about saved contacts.
+                        if (rule != null) Text(
+                            stringResource(
+                                if (status == FilterStatus.PROTECTED) R.string.contact_note else R.string.test_inactive,
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }

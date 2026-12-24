@@ -31,6 +31,7 @@
     <string name="test_blocked">Se bloquearía · coincide con %1$s</string>
     <string name="test_allowed">No se bloquearía</string>
     <string name="test_incomplete">Escribe el número completo</string>
+    <string name="contact_note">Si lo tienes en contactos, sonará igualmente.</string>
     <string name="test_inactive">El filtro no está activo ahora</string>
 
     <string name="add_title">Añadir prefijo o número</string>
