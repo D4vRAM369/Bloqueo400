@@ -1,6 +1,7 @@
 package io.github.d4vram369.bloqueo400.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,11 +20,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -176,23 +177,35 @@ private fun RuleGroup(title: Int, rules: List<String>, onRemove: (String) -> Uni
     if (rules.isEmpty()) return
     Column {
         SectionTitle(stringResource(title))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            Modifier.padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             rules.forEach { rule ->
                 val text = displayRule(rule)
-                InputChip(
-                    selected = false,
-                    onClick = { onRemove(rule) },
-                    label = { Text(text, fontWeight = FontWeight.Medium) },
-                    leadingIcon = if (ruleKind(rule) == RuleKind.NUMBER) {
-                        { Icon(painterResource(R.drawable.ic_phone), null, Modifier.size(18.dp)) }
-                    } else null,
-                    trailingIcon = {
-                        Icon(
-                            painterResource(R.drawable.ic_close),
-                            stringResource(R.string.remove_rule, text), Modifier.size(18.dp),
-                        )
-                    },
-                )
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                ) {
+                    Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (ruleKind(rule) == RuleKind.NUMBER) {
+                            Icon(painterResource(R.drawable.ic_phone), null, Modifier.padding(end = 8.dp).size(18.dp))
+                        }
+                        Text(text, style = MaterialTheme.typography.labelLarge)
+                        // Only the cross removes the rule: touching the number must be harmless.
+                        Box(
+                            Modifier.size(width = 44.dp, height = 40.dp).clickable(role = Role.Button) { onRemove(rule) },
+                            Alignment.Center,
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_close),
+                                stringResource(R.string.remove_rule, text), Modifier.size(18.dp),
+                            )
+                        }
+                    }
+                }
             }
         }
     }

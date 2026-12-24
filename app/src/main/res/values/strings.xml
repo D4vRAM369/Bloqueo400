@@ -53,6 +53,8 @@
     <string name="back">Volver</string>
     <string name="help_privacy_title">🔒 Privacidad</string>
     <string name="help_privacy">Sin permiso de Internet, contactos, SMS ni registro de llamadas. Tus reglas no salen del teléfono.</string>
+    <string name="help_contacts_title">👥 ¿Por qué no bloquea a tus contactos?</string>
+    <string name="help_contacts">Cuando llama un contacto, Android solo consulta a la app si tiene permiso para leer tu agenda. Ese permiso daría acceso a todos tus contactos, no solo a quien llama.\n\nBloqueo400 no lo pide: prefiere no poder bloquear a un contacto antes que poder leer tu agenda.\n\nPara bloquear a alguien que tienes guardado, usa el bloqueo de números de tu app Teléfono.</string>
     <string name="help_limits_title">📵 Qué no puede filtrar</string>
     <string name="help_limits">Contactos guardados, números ocultos y llamadas de WhatsApp u otras apps.</string>
     <string name="help_spoofing_title">🎭 Suplantación</string>

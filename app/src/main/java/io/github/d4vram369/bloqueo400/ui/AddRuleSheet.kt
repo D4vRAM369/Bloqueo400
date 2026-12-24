@@ -37,8 +37,9 @@ fun AddRuleSheet(existing: Set<String>, onAdd: (String) -> Unit, onDismiss: () -
     }
 
     ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        // The buttons stay outside the scrolling part, so the keyboard never hides them.
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.add_title), style = MaterialTheme.typography.titleLarge)
@@ -72,19 +73,19 @@ fun AddRuleSheet(existing: Set<String>, onAdd: (String) -> Unit, onDismiss: () -
                     Text(stringResource(R.string.add_tip_caution), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            FlowRow(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-            ) {
-                TextButton(onDismiss) { Text(stringResource(R.string.cancel)) }
-                Button(
-                    ::submit,
-                    colors = if (dangerous) ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError,
-                    ) else ButtonDefaults.buttonColors(),
-                ) { Text(stringResource(if (dangerous) R.string.add_anyway else R.string.add)) }
-            }
+        }
+        FlowRow(
+            Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        ) {
+            TextButton(onDismiss) { Text(stringResource(R.string.cancel)) }
+            Button(
+                ::submit,
+                colors = if (dangerous) ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ) else ButtonDefaults.buttonColors(),
+            ) { Text(stringResource(if (dangerous) R.string.add_anyway else R.string.add)) }
         }
     }
 }

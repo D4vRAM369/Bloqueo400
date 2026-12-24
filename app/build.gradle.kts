@@ -28,6 +28,8 @@ android {
         }
     }
     buildTypes {
+        // Lets a test build live next to the signed app on the same phone.
+        debug { applicationIdSuffix = ".debug" }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

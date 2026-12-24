@@ -53,6 +53,7 @@ fun HelpScreen(versionName: String, onBack: () -> Unit, onOpenLink: (String) -> 
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             HelpCard(R.string.help_privacy_title, R.string.help_privacy)
+            HelpCard(R.string.help_contacts_title, R.string.help_contacts)
             HelpCard(R.string.help_limits_title, R.string.help_limits)
             HelpCard(R.string.help_spoofing_title, R.string.help_spoofing)
             SectionTitle(stringResource(R.string.about_title))

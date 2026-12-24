@@ -66,7 +66,7 @@ El 400 es solo para llamadas comerciales. Un prefijo de móvil, como 62023, tamb
 
 ## Qué no puede hacer
 
-- **Contactos guardados:** Android no consulta al filtro cuando llama un contacto. Si pruebas la app llamándote desde otro teléfono, comprueba que no lo tengas guardado.
+- **Contactos guardados:** Android solo consulta al filtro por un contacto si la app puede leer tu agenda, y Bloqueo400 no pide ese permiso. Para bloquear a alguien guardado, usa el bloqueo de tu app Teléfono. Si pruebas la app llamándote desde otro teléfono, comprueba que no lo tengas guardado.
 - **Números ocultos:** siempre pasan.
 - **WhatsApp y otras apps:** sus llamadas no llegan al filtro.
 - **Suplantación:** la app compara el número que aparece en pantalla, no quién llama de verdad.
