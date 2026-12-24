@@ -1,99 +1,88 @@
 package io.github.d4vram369.bloqueo400
 
-import android.app.Activity
 import android.app.role.RoleManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
-import android.widget.*
-import android.text.InputType
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import io.github.d4vram369.bloqueo400.ui.Bloqueo400Theme
+import io.github.d4vram369.bloqueo400.ui.HelpScreen
+import io.github.d4vram369.bloqueo400.ui.HomeScreen
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private lateinit var store: RuleStore
-    private lateinit var status: TextView
-    private lateinit var rows: LinearLayout
+    private var rules by mutableStateOf(emptySet<String>())
+    private var enabled by mutableStateOf(true)
+    private var roleAvailable by mutableStateOf(false)
+    private var roleHeld by mutableStateOf(false)
+
+    private val requestRole = registerForActivityResult(StartActivityForResult()) {
+        refreshRole()
+        // After two refusals Android stops showing the dialog, so say where the setting lives.
+        if (!roleHeld) Toast.makeText(this, R.string.authorize_declined, Toast.LENGTH_LONG).show()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         store = RuleStore(this)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(28, 20, 28, 20)
-            setOnApplyWindowInsetsListener { view, insets ->
-                @Suppress("DEPRECATION")
-                view.setPadding(28 + insets.systemWindowInsetLeft, 20 + insets.systemWindowInsetTop,
-                    28 + insets.systemWindowInsetRight, 20 + insets.systemWindowInsetBottom)
-                insets
+        rules = store.prefixes
+        enabled = store.enabled
+        val version = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+        setContent {
+            Bloqueo400Theme {
+                var showHelp by rememberSaveable { mutableStateOf(false) }
+                if (showHelp) {
+                    BackHandler { showHelp = false }
+                    HelpScreen(version, onBack = { showHelp = false }, onOpenLink = ::openLink)
+                } else HomeScreen(
+                    status = filterStatus(roleAvailable, roleHeld, enabled, rules.size),
+                    rules = rules,
+                    enabled = enabled,
+                    onAuthorize = ::authorize,
+                    onEnabledChange = { store.enabled = it; enabled = it },
+                    onAdd = { saveRules(rules + it) },
+                    onRemove = { saveRules(rules - it) },
+                    onOpenHelp = { showHelp = true },
+                )
             }
         }
-        val scroll = ScrollView(this).apply { addView(root) }
-        setContentView(scroll)
-        fun text(value: String, size: Float = 16f) = TextView(this).apply {
-            text = value; textSize = size; setPadding(0, 14, 0, 14); root.addView(this)
-        }
-        text(getString(R.string.app_name), 26f)
-        text(getString(R.string.message_2))
-        status = text("")
-        root.addView(Button(this).apply {
-            text = getString(R.string.message_3)
-            setOnClickListener {
-                val roles = getSystemService(RoleManager::class.java)
-                if (roles.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING)) {
-                    if (!roles.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
-                        try { startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING), 1) }
-                        catch (_: android.content.ActivityNotFoundException) { status.text = getString(R.string.message_4) }
-                    } else refreshStatus()
-                } else status.text = getString(R.string.message_5)
-            }
-        })
-        root.addView(Switch(this).apply {
-            text = getString(R.string.message_6); isChecked = store.enabled
-            setOnCheckedChangeListener { _, checked -> store.enabled = checked; refreshStatus() }
-        })
-        text(getString(R.string.message_7), 20f)
-        text(getString(R.string.message_8))
-        rows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; root.addView(this) }
-        val input = EditText(this).apply {
-            hint = getString(R.string.message_9); inputType = InputType.TYPE_CLASS_PHONE; maxLines = 1
-            root.addView(this)
-        }
-        root.addView(Button(this).apply {
-            text = getString(R.string.message_10)
-            setOnClickListener {
-                val rule = PrefixMatcher.rule(input.text.toString())
-                if (rule == null) input.error = getString(R.string.message_11)
-                else if (store.prefixes.size >= 100 && rule !in store.prefixes) input.error = getString(R.string.message_12)
-                else { store.prefixes = store.prefixes + rule; input.text.clear(); renderRules() }
-            }
-        })
-        text(getString(R.string.message_13), 20f)
-        val sample = EditText(this).apply { hint = getString(R.string.message_14); inputType = InputType.TYPE_CLASS_PHONE; root.addView(this) }
-        val result = text("")
-        root.addView(Button(this).apply {
-            text = getString(R.string.message_15)
-            setOnClickListener {
-                result.text = if (PrefixMatcher.matches(sample.text.toString(), store.prefixes))
-                    getString(R.string.message_16)
-                else getString(R.string.message_17)
-            }
-        })
-        text(getString(R.string.message_18))
-        renderRules()
     }
-    override fun onResume() { super.onResume(); if (::status.isInitialized) refreshStatus() }
-    private fun refreshStatus() {
+
+    // The filter can be revoked from Android settings while the app is in the background.
+    override fun onResume() { super.onResume(); refreshRole() }
+
+    private fun saveRules(value: Set<String>) { store.prefixes = value; rules = value }
+
+    private fun refreshRole() {
         val roles = getSystemService(RoleManager::class.java)
-        val authorized = roles.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING) && roles.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
-        status.text = when { !authorized -> getString(R.string.message_19)
-            !store.enabled -> getString(R.string.message_20)
-            else -> getString(R.string.message_21) }
+        roleAvailable = roles.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING)
+        roleHeld = roleAvailable && roles.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
     }
-    private fun renderRules() {
-        rows.removeAllViews()
-        if (store.prefixes.isEmpty()) rows.addView(TextView(this).apply { text = getString(R.string.message_22) })
-        store.prefixes.sorted().forEach { prefix ->
-            rows.addView(Button(this).apply {
-                text = getString(R.string.remove_prefix, prefix); contentDescription = getString(R.string.remove_prefix_accessible, prefix)
-                setOnClickListener { store.prefixes = store.prefixes - prefix; renderRules() }
-            })
+
+    private fun authorize() {
+        val roles = getSystemService(RoleManager::class.java)
+        try {
+            requestRole.launch(roles.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
+        } catch (_: ActivityNotFoundException) { roleAvailable = false }
+    }
+
+    private fun openLink(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.link_no_app, Toast.LENGTH_LONG).show()
         }
     }
 }

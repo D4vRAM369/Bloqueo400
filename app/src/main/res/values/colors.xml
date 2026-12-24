@@ -1,1 +1,4 @@
-<resources><color name="brand_background">#064050</color></resources>
+<resources>
+    <color name="brand_background">#064050</color>
+    <color name="window_dark">#0F1415</color>
+</resources>

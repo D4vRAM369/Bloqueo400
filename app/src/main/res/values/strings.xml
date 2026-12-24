@@ -1,26 +1,66 @@
 <resources>
     <string name="app_name">Bloqueo400</string>
-    <string name="message_2">Decide qué llamadas recibes. Tus reglas se guardan solo en este dispositivo.</string>
-    <string name="message_3">Autorizar filtro de llamadas</string>
-    <string name="message_4">El dispositivo no permite elegir el filtro.</string>
-    <string name="message_5">El dispositivo no ofrece el rol de filtro de llamadas.</string>
-    <string name="message_6">Activar mis reglas</string>
-    <string name="message_7">Prefijos bloqueados</string>
-    <string name="message_8">Sin +: prefijos de España (3–9 cifras). Con +: prefijo internacional. Ejemplo: 400 o +34400. Elimina reglas amplias si bloquean llamadas que necesitas.</string>
-    <string name="message_9">Añadir prefijo</string>
-    <string name="message_10">Añadir</string>
-    <string name="message_11">Usa 3–9 cifras o + y un prefijo internacional.</string>
-    <string name="message_12">Máximo 100 reglas.</string>
-    <string name="message_13">Probar un número</string>
-    <string name="message_14">+34 400 123 456</string>
-    <string name="message_15">Comprobar reglas</string>
-    <string name="message_16">Coincide con una regla. Solo se rechazará si el filtro está autorizado y activado y Android entrega la llamada.</string>
-    <string name="message_17">No coincide: las reglas permitirían este número.</string>
-    <string name="message_18">Límites: Android no entrega contactos guardados sin permiso de contactos, ni ciertos números ocultos o protegidos. No se filtran llamadas de WhatsApp u otras apps. El identificador puede estar suplantado. La prueba anterior no simula una llamada real.</string>
-    <string name="message_19">Pendiente: autoriza esta app como filtro de llamadas.</string>
-    <string name="message_20">Autorizada · reglas desactivadas</string>
-    <string name="message_21">Filtro autorizado · reglas activadas</string>
-    <string name="message_22">Sin reglas: todas las llamadas se permiten.</string>
-    <string name="remove_prefix">Eliminar %1$s</string>
-    <string name="remove_prefix_accessible">Eliminar prefijo %1$s</string>
+
+    <string name="status_protected">Protegido</string>
+    <plurals name="status_protected_detail">
+        <item quantity="one">Filtro autorizado · %1$d regla activa</item>
+        <item quantity="many">Filtro autorizado · %1$d reglas activas</item>
+        <item quantity="other">Filtro autorizado · %1$d reglas activas</item>
+    </plurals>
+    <string name="status_paused">En pausa</string>
+    <string name="status_no_rules">Sin reglas</string>
+    <string name="status_all_allowed">Se permiten todas las llamadas</string>
+    <string name="status_not_authorized">Aún no protege</string>
+    <string name="status_not_authorized_detail">Android tiene que elegir Bloqueo400 como filtro de llamadas. Solo una app puede serlo.</string>
+    <string name="status_unsupported">No disponible</string>
+    <string name="status_unsupported_detail">Este teléfono no permite elegir un filtro de llamadas.</string>
+    <string name="authorize">Autorizar filtro</string>
+    <string name="authorize_declined">Sin autorizar. Si Android no muestra el diálogo, búscalo en Ajustes › Aplicaciones predeterminadas › Identificación de llamadas y spam.</string>
+    <string name="enable_rules">Activar mis reglas</string>
+
+    <string name="blocked_prefixes">Prefijos bloqueados</string>
+    <string name="blocked_numbers">Números concretos</string>
+    <string name="remove_rule">Eliminar %1$s</string>
+    <string name="rule_removed">%1$s eliminado</string>
+    <string name="undo">Deshacer</string>
+    <string name="add">Añadir</string>
+
+    <string name="test_title">Probar un número</string>
+    <string name="test_label">Número completo</string>
+    <string name="test_action">Probar</string>
+    <string name="test_blocked">Se bloquearía · coincide con %1$s</string>
+    <string name="test_allowed">No se bloquearía</string>
+    <string name="test_incomplete">Escribe el número completo</string>
+    <string name="test_inactive">El filtro no está activo ahora</string>
+
+    <string name="add_title">Añadir prefijo o número</string>
+    <string name="add_help">Prefijo de 3 a 5 cifras, o un número completo. Con +: otro país.</string>
+    <string name="add_label">Prefijo o número</string>
+    <string name="add_blocks_pattern">Bloqueará los números %1$s</string>
+    <string name="add_blocks_number">Bloqueará solo este número</string>
+    <string name="add_blocks_spain">Bloqueará TODOS los números de España</string>
+    <string name="add_tip_title">Una regla, muchos números</string>
+    <string name="add_tip_example">Una misma empresa puede llamarte desde números que empiezan igual y acaban distinto. Ejemplo real: Movistar, con 62023. Con esas 5 cifras los bloqueas de una vez.</string>
+    <string name="add_tip_caution">El 400 es solo para llamadas comerciales. Un prefijo de móvil, como 62023, también puede incluir a particulares.</string>
+    <string name="add_error_invalid">Escribe al menos 3 cifras, o + y el prefijo de un país</string>
+    <string name="add_error_duplicate">Ya tienes esa regla</string>
+    <string name="add_error_limit">Has llegado al máximo de 100 reglas</string>
+    <string name="add_anyway">Añadir de todos modos</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="help_title">Ayuda y acerca de</string>
+    <string name="back">Volver</string>
+    <string name="help_privacy_title">🔒 Privacidad</string>
+    <string name="help_privacy">Sin permiso de Internet, contactos, SMS ni registro de llamadas. Tus reglas no salen del teléfono.</string>
+    <string name="help_limits_title">📵 Qué no puede filtrar</string>
+    <string name="help_limits">Contactos guardados, números ocultos y llamadas de WhatsApp u otras apps.</string>
+    <string name="help_spoofing_title">🎭 Suplantación</string>
+    <string name="help_spoofing">Si alguien falsea el número, la app compara lo que muestra, no quién llama de verdad.</string>
+    <string name="about_title">Acerca de</string>
+    <string name="link_github">Código en GitHub</string>
+    <string name="link_obtainium">Actualizar con Obtainium</string>
+    <string name="link_buymeacoffee" translatable="false">Buy Me a Coffee</string>
+    <string name="link_kofi" translatable="false">Ko-fi</string>
+    <string name="link_no_app">No hay ninguna app para abrir el enlace</string>
+    <string name="version_author">Bloqueo400 %1$s · hecho por D4vRAM369</string>
 </resources>
