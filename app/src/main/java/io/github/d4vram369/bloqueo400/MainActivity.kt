@@ -37,8 +37,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         store = RuleStore(this)
-        rules = store.prefixes
-        enabled = store.enabled
         val version = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
         setContent {
             Bloqueo400Theme {
@@ -52,16 +50,22 @@ class MainActivity : ComponentActivity() {
                     enabled = enabled,
                     onAuthorize = ::authorize,
                     onEnabledChange = { store.enabled = it; enabled = it },
-                    onAdd = { saveRules(rules + it) },
-                    onRemove = { saveRules(rules - it) },
+                    onAdd = { saveRules(store.prefixes + it) },
+                    onRemove = { saveRules(store.prefixes - it) },
                     onOpenHelp = { showHelp = true },
                 )
             }
         }
     }
 
-    // The filter can be revoked from Android settings while the app is in the background.
-    override fun onResume() { super.onResume(); refreshRole() }
+    // While in the background, Android settings can revoke the filter and
+    // a second copy of this screen can change the rules.
+    override fun onResume() {
+        super.onResume()
+        rules = store.prefixes
+        enabled = store.enabled
+        refreshRole()
+    }
 
     private fun saveRules(value: Set<String>) { store.prefixes = value; rules = value }
 

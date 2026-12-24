@@ -26,4 +26,4 @@ El proyecto usa Android 10/API 29 como mínimo para el flujo de roles. `BIND_SCR
 
 El filtro compara el identificador recibido, no verifica quién llama. El fraude puede emplear otros rangos o identificadores falsificados. La ausencia de 400 no demuestra que una llamada sea segura. Los prefijos configurables pueden bloquear llamadas legítimas: añadirlos exige criterio de la persona.
 
-Los ajustes se guardan en el dispositivo; no es necesario almacenar números recibidos. Antes de publicar, revisar la política de privacidad y las declaraciones exigidas por la tienda para la versión finalmente distribuida. Comprobar en dispositivo real el rol, reinicio, contactos, doble SIM y personalizaciones del fabricante; una compilación correcta no acredita la recepción real de llamadas.
+Los ajustes se guardan en el dispositivo; no es necesario almacenar números recibidos.

@@ -23,6 +23,10 @@ class RuleInfoTest {
         assertEquals(NewRule.Duplicate, checkNewRule("+34400", setOf("400")))
         assertEquals(NewRule.LimitReached, checkNewRule("400", (500..599).map { "$it" }.toSet()))
     }
+    @Test fun spanishRulesNeedThreeDigitsWithOrWithoutCountryCode() {
+        listOf("+346", "+3462", "003462", "+346123456789").forEach { assertEquals(it, NewRule.Invalid, checkNewRule(it, emptySet())) }
+        listOf("+34620", "+34612345678").forEach { assertEquals(it, NewRule.Valid(it, false), checkNewRule(it, emptySet())) }
+    }
     @Test fun status() {
         assertEquals(FilterStatus.UNSUPPORTED, filterStatus(false, false, true, 1))
         assertEquals(FilterStatus.NOT_AUTHORIZED, filterStatus(true, false, true, 1))

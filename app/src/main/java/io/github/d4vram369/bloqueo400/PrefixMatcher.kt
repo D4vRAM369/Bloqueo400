@@ -10,7 +10,9 @@ object PrefixMatcher {
         val clean = compact(value) ?: return null
         val normalized = if (clean.startsWith("00")) "+" + clean.drop(2) else clean
         return normalized.takeIf {
-            if (it.startsWith("+")) it.length in 3..16 && it[1] != '0'
+            // +34 alone covers Spain; anything longer follows the same 3–9 digits as national rules.
+            if (it.startsWith("+34") && it.length > 3) it.length in 6..12
+            else if (it.startsWith("+")) it.length in 3..16 && it[1] != '0'
             else it.length in 3..9 && it[0] != '0'
         }
     }

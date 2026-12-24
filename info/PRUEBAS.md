@@ -4,7 +4,7 @@ Fecha: 24 de diciembre de 2026. Emulador Pixel 9a con Android API 37.
 
 ## Automáticas
 
-- 11 pruebas JUnit sobre formatos de número, prefijos, números completos, reglas repetidas y estados del filtro.
+- 12 pruebas JUnit sobre formatos de número, prefijos, números completos, reglas repetidas y estados del filtro.
 - Android Lint: 0 errores.
 
 ## En el emulador

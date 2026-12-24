@@ -25,7 +25,7 @@
 
 ## Por qué el 400
 
-En España, las llamadas comerciales deben hacerse desde números que empiezan por **400** desde el 17 de octubre de 2026 ([BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8409)). Bloqueo400 rechaza esas llamadas y trae la regla `400` puesta de serie.
+En España, las llamadas comerciales deben hacerse desde números que empiezan por **400** desde el 17 de octubre de 2026, salvo excepciones transitorias ([BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8409)). Bloqueo400 rechaza esas llamadas y trae la regla `400` puesta de serie.
 
 También puedes bloquear cualquier otro prefijo o un número concreto.
 
