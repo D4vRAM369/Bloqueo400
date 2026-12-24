@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Bloqueo400</string>
+
+    <string name="status_protected">Protected</string>
+    <plurals name="status_protected_detail">
+        <item quantity="one">Filter authorized · %1$d active rule</item>
+        <item quantity="other">Filter authorized · %1$d active rules</item>
+    </plurals>
+    <string name="status_paused">Paused</string>
+    <string name="status_no_rules">No rules</string>
+    <string name="status_all_allowed">All calls are allowed</string>
+    <string name="status_not_authorized">Not protecting yet</string>
+    <string name="status_not_authorized_detail">Android needs you to choose Bloqueo400 as the call filter. Only one app can have this role.</string>
+    <string name="status_unsupported">Not available</string>
+    <string name="status_unsupported_detail">This phone does not let you choose a call filter.</string>
+    <string name="authorize">Authorize filter</string>
+    <string name="authorize_declined">Not authorized. If Android does not show the dialog, look in Settings › Default apps › Caller ID &amp; spam app.</string>
+    <string name="enable_rules">Turn on my rules</string>
+
+    <string name="blocked_prefixes">Blocked prefixes</string>
+    <string name="blocked_numbers">Specific numbers</string>
+    <string name="remove_rule">Remove %1$s</string>
+    <string name="rule_removed">%1$s removed</string>
+    <string name="undo">Undo</string>
+    <string name="add">Add</string>
+
+    <string name="test_title">Test a number</string>
+    <string name="test_label">Full number</string>
+    <string name="test_action">Test</string>
+    <string name="test_blocked">Would be blocked · matches %1$s</string>
+    <string name="test_allowed">Would not be blocked</string>
+    <string name="test_incomplete">Enter the full number</string>
+    <string name="contact_note">If it is in your contacts, it will still ring.</string>
+    <string name="test_inactive">The filter is not active right now</string>
+
+    <string name="add_title">Add a prefix or number</string>
+    <string name="add_help">A prefix of 3 to 5 digits, or a full number. Without +, it means a Spanish number.</string>
+    <string name="add_label">Prefix or number</string>
+    <string name="add_blocks_pattern">Will block numbers %1$s</string>
+    <string name="add_blocks_number">Will block only this number</string>
+    <string name="add_blocks_spain">Will block ALL numbers from Spain</string>
+    <string name="add_tip_title">One rule, many numbers</string>
+    <string name="add_tip_example">The same company may call you from numbers that start the same and end differently. Real example: Movistar, a Spanish carrier, with 62023. Those 5 digits block them all at once.</string>
+    <string name="add_tip_caution">In Spain, 400 is only for sales calls. A mobile prefix such as 62023 can also include private individuals.</string>
+    <string name="add_error_invalid">Enter at least 3 digits, or + and a country code</string>
+    <string name="add_error_duplicate">You already have that rule</string>
+    <string name="add_error_limit">You have reached the limit of 100 rules</string>
+    <string name="add_anyway">Add anyway</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="help_title">Help and about</string>
+    <string name="back">Back</string>
+    <string name="help_privacy_title">🔒 Privacy</string>
+    <string name="help_privacy">No Internet, contacts, SMS or call log permission. Your rules never leave your phone.</string>
+    <string name="help_contacts_title">👥 Why doesn’t it block your contacts?</string>
+    <string name="help_contacts">When a contact calls, Android only asks the app if it has permission to read your address book. That permission would give access to all your contacts, not just the person calling.\n\nBloqueo400 does not request it: it would rather be unable to block a contact than be able to read your address book.\n\nTo block someone you have saved, use the number blocking in your Phone app.</string>
+    <string name="help_limits_title">📵 What it cannot filter</string>
+    <string name="help_limits">Saved contacts, hidden numbers, and calls from WhatsApp or other apps.</string>
+    <string name="help_spoofing_title">🎭 Spoofing</string>
+    <string name="help_spoofing">If someone fakes their number, the app checks the number shown, not who is really calling.</string>
+    <string name="about_title">About</string>
+    <string name="link_github">Code on GitHub</string>
+    <string name="link_obtainium">Update with Obtainium</string>
+    <string name="link_no_app">No app can open this link</string>
+    <string name="version_author">Bloqueo400 %1$s · made by D4vRAM369</string>
+</resources>

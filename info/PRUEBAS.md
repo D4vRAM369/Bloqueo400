@@ -22,6 +22,7 @@ Reglas activas: `400`, `62023` y `612345678`.
 - La versión final reducida con R8 repite los resultados de `400` y `62023`.
 - El diálogo de Android para elegir el filtro funciona. Al revocarlo desde fuera, la app muestra «Aún no protege».
 - También se han probado añadir, borrar, deshacer, modo oscuro, letra al 200 %, giro de pantalla y teléfono sin navegador.
+- La app se ha abierto en español y en inglés: pantalla principal, añadir y ayuda.
 
 ## En un teléfono real
 

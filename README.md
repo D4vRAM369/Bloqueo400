@@ -6,6 +6,8 @@
 
 **Bloquea llamadas comerciales en Android por prefijo, sin entregar tus datos a nadie.**
 
+**Español** · [English](README-EN.md)
+
 ![Android 10 o superior](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Sin permiso de Internet](https://img.shields.io/badge/Internet-sin%20permiso-064050)
@@ -28,6 +30,8 @@
 En España, las llamadas comerciales deben hacerse desde números que empiezan por **400** desde el 17 de octubre de 2026, salvo excepciones transitorias ([BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8409)). Bloqueo400 rechaza esas llamadas y trae la regla `400` puesta de serie.
 
 También puedes bloquear cualquier otro prefijo o un número concreto.
+
+La app está en español y en inglés, según el idioma del teléfono.
 
 > **¿No quieres instalar nada?** Tu operadora puede ofrecerte desconectar las llamadas del rango 400. Pregúntale si ya lo hace.
 

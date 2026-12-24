@@ -38,6 +38,8 @@ android {
         }
     }
     buildFeatures { compose = true }
+    // Lists the available languages in Android settings, so the app can use a different one from the phone.
+    androidResources { generateLocaleConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
