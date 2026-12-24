@@ -4,7 +4,7 @@
 
 # Bloqueo400
 
-**Block sales calls on Android by prefix, without handing your data to anyone.**
+**Block sales and spam calls on Android by prefix, without handing your data to anyone.**
 
 [Español](README.md) · **English**
 
@@ -29,7 +29,7 @@
 
 In Spain, sales calls must come from numbers starting with **400** since 17 October 2026, with some transitional exceptions ([official gazette, in Spanish](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8409)). Bloqueo400 (“Block400”) rejects those calls and comes with the `400` rule already set.
 
-You can also block any other prefix or a specific number.
+You can also block other prefixes, from 3 digits, or a specific number.
 
 The app is in Spanish and English, following your phone's language.
 
@@ -42,6 +42,14 @@ The app is in Spanish and English, following your phone's language.
 3. Choose Bloqueo400 in the Android dialog. Only one app can be the call filter.
 
 Once the card says **Protected**, it is working.
+
+**No dialog?** Android stops showing it if you decline several times. Choose Bloqueo400 in Settings › Default apps › Caller ID & spam app. The name may vary by phone.
+
+### Check that it works
+
+Add the first 5 digits of another phone as a rule and call yourself from it: your phone should not ring. **That number must not be in your contacts**, because Android does not filter them. Then remove the rule.
+
+For a phone from outside Spain, start the rule with `+` and the country code.
 
 **Updates:** the app never connects to the Internet, so it cannot tell you about new versions. If you want to be notified, add it to [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.d4vram369.bloqueo400%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FD4vRAM369%2FBloqueo400%22%2C%22author%22%3A%22D4vRAM369%22%2C%22name%22%3A%22Bloqueo400%22%7D), an app that watches for new releases on GitHub. It is optional.
 
@@ -62,6 +70,8 @@ The same company may call you from numbers that start the same and end different
 
 In Spain, 400 is only for sales calls. A mobile prefix such as 62023 can also include private individuals. Use **Test a number** to check your rules.
 
+Expecting a call? The switch on the card pauses your rules without deleting them.
+
 ## Privacy
 
 - No Internet, contacts, SMS or call log permission.
@@ -70,7 +80,7 @@ In Spain, 400 is only for sales calls. A mobile prefix such as 62023 can also in
 
 ## What it cannot do
 
-- **Saved contacts:** Android only asks the filter about a contact if the app can read your address book, and Bloqueo400 does not request that permission. To block someone you have saved, use the blocking in your Phone app. If you test the app by calling yourself from another phone, make sure that number is not saved.
+- **Saved contacts:** Android only asks the filter about a contact if the app can read your address book, and Bloqueo400 does not request that permission. To block someone you have saved, use the blocking in your Phone app.
 - **Hidden numbers:** they always get through.
 - **WhatsApp and other apps:** their calls never reach the filter.
 - **Spoofing:** the app checks the number shown on screen, not who is really calling.
@@ -87,7 +97,7 @@ cd Bloqueo400
 ./gradlew assembleDebug testDebugUnitTest
 ```
 
-The APK is written to `app/build/outputs/apk/debug/`.
+The APK is written to `app/build/outputs/apk/debug/`. It installs as “Bloqueo400 (prueba)” (“test”), separate from the regular app.
 
 ## Support the project
 

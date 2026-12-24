@@ -4,7 +4,7 @@
 
 # Bloqueo400
 
-**Bloquea llamadas comerciales en Android por prefijo, sin entregar tus datos a nadie.**
+**Bloquea llamadas comerciales y spam en Android por prefijo, sin entregar tus datos a nadie.**
 
 **Español** · [English](README-EN.md)
 
@@ -29,7 +29,7 @@
 
 En España, las llamadas comerciales deben hacerse desde números que empiezan por **400** desde el 17 de octubre de 2026, salvo excepciones transitorias ([BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8409)). Bloqueo400 rechaza esas llamadas y trae la regla `400` puesta de serie.
 
-También puedes bloquear cualquier otro prefijo o un número concreto.
+También puedes bloquear otros prefijos, desde 3 cifras, o un número concreto.
 
 La app está en español y en inglés, según el idioma del teléfono.
 
@@ -42,6 +42,12 @@ La app está en español y en inglés, según el idioma del teléfono.
 3. Elige Bloqueo400 en el diálogo de Android. Solo una app puede ser el filtro de llamadas.
 
 Cuando la tarjeta diga **Protegido**, ya está funcionando.
+
+**¿No sale el diálogo?** Android deja de mostrarlo si lo rechazas varias veces. Elige Bloqueo400 en Ajustes › Aplicaciones predeterminadas › Identificación de llamadas y spam. El nombre puede cambiar según el teléfono.
+
+### Comprobar que funciona
+
+Añade como regla las 5 primeras cifras de otro teléfono y llámate desde él: no debería sonar. **Ese número no puede estar en tus contactos**, porque Android no los filtra. Después, borra la regla.
 
 **Actualizaciones:** la app no se conecta a Internet, así que no puede avisarte. Si quieres recibir avisos, añádela a [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.d4vram369.bloqueo400%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FD4vRAM369%2FBloqueo400%22%2C%22author%22%3A%22D4vRAM369%22%2C%22name%22%3A%22Bloqueo400%22%7D), una app que vigila las versiones nuevas en GitHub. Es opcional.
 
@@ -62,6 +68,8 @@ Una misma empresa puede llamarte desde números que empiezan igual y acaban dist
 
 El 400 es solo para llamadas comerciales. Un prefijo de móvil, como 62023, también puede incluir a particulares. Usa **Probar un número** para comprobar tus reglas.
 
+¿Esperas una llamada? El interruptor de la tarjeta pone tus reglas en pausa sin borrarlas.
+
 ## Privacidad
 
 - Sin permiso de Internet, contactos, SMS ni registro de llamadas.
@@ -70,7 +78,7 @@ El 400 es solo para llamadas comerciales. Un prefijo de móvil, como 62023, tamb
 
 ## Qué no puede hacer
 
-- **Contactos guardados:** Android solo consulta al filtro por un contacto si la app puede leer tu agenda, y Bloqueo400 no pide ese permiso. Para bloquear a alguien guardado, usa el bloqueo de tu app Teléfono. Si pruebas la app llamándote desde otro teléfono, comprueba que no lo tengas guardado.
+- **Contactos guardados:** Android solo consulta al filtro por un contacto si la app puede leer tu agenda, y Bloqueo400 no pide ese permiso. Para bloquear a alguien guardado, usa el bloqueo de tu app Teléfono.
 - **Números ocultos:** siempre pasan.
 - **WhatsApp y otras apps:** sus llamadas no llegan al filtro.
 - **Suplantación:** la app compara el número que aparece en pantalla, no quién llama de verdad.
@@ -87,7 +95,7 @@ cd Bloqueo400
 ./gradlew assembleDebug testDebugUnitTest
 ```
 
-El APK queda en `app/build/outputs/apk/debug/`.
+El APK queda en `app/build/outputs/apk/debug/`. Se instala como «Bloqueo400 (prueba)», aparte de la app normal.
 
 ## Apoyar el proyecto
 
