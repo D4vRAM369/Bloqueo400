@@ -1,38 +1,94 @@
-# Bloqueo de prefijos
+<div align="center">
 
-App nativa Kotlin, Android 10 o superior. Versión 1.1 con icono 400/martillo y pantalla de inicio nativa. Rechaza llamadas telefónicas entrantes que coinciden con reglas locales. Incluye `400` de inicio. Sin permisos de contactos, llamadas, SMS, micrófono ni Internet; sin servicios externos ni registro propio de números.
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Icono de Bloqueo400: un martillo golpea el número 400">
 
-## Instalar y activar
+# Bloqueo400
 
-1. Instala el APK de prueba incluido. Es una versión debug, no una publicación firmada para tienda.
-2. Abre **Bloqueo de prefijos** y pulsa **Autorizar filtro de llamadas**.
-3. Selecciona esta aplicación en el diálogo de Android. Solo puede haber una app con ese rol.
-4. Mantén **Activar mis reglas** encendido. Comprueba el estado al volver a la pantalla.
-5. Añade o elimina reglas. Quitar todas permite todas las llamadas. Desactivar reglas deja el rol concedido, pero permite las llamadas.
+**Bloquea llamadas comerciales en Android por prefijo, sin entregar tus datos a nadie.**
 
-La regla `400` coincide con `400123456`, `+34400123456` y `0034400123456`. Solo se consideran nacionales españoles los números de nueve cifras, o +34/0034 seguido de nueve cifras. No se elimina un código de país extranjero. Las reglas internacionales empiezan con `+` (también se acepta `00` al introducirlas). Mínimo tres cifras para reglas nacionales; máximo cien reglas.
+![Android 10 o superior](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Sin permiso de Internet](https://img.shields.io/badge/Internet-sin%20permiso-064050)
+[![Licencia GPL-3.0](https://img.shields.io/badge/Licencia-GPL--3.0-blue)](LICENSE)
 
-**Sin permiso de contactos Android no entrega llamadas de contactos guardados.** Los ocultos, llamadas de apps y otras llamadas que el sistema no entregue quedan fuera. La app compara el identificador, no autentica al emisor. El historial y los avisos de bloqueo dependen del marcador/fabricante; el servicio no solicita ocultarlos.
+[![Descargar APK](https://img.shields.io/badge/Descargar%20APK-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/D4vRAM369/Bloqueo400/releases/latest)
+[![Añadir a Obtainium](https://img.shields.io/badge/Obtainium-6A3DE8?style=for-the-badge&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.d4vram369.bloqueo400%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FD4vRAM369%2FBloqueo400%22%2C%22author%22%3A%22D4vRAM369%22%2C%22name%22%3A%22Bloqueo400%22%7D)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/D4vRAM369)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF6433?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/d4vram369)
+
+<img src="info/capturas/principal.png" width="23%" alt="Pantalla principal con el filtro activo y dos prefijos bloqueados">
+<img src="info/capturas/anadir.png" width="23%" alt="Hoja para añadir un prefijo, con un ejemplo de lo que bloqueará">
+<img src="info/capturas/ayuda.png" width="23%" alt="Pantalla de ayuda y enlaces del proyecto">
+<img src="info/capturas/oscuro.png" width="23%" alt="Pantalla principal en modo oscuro">
+
+</div>
+
+## Por qué el 400
+
+En España, las llamadas comerciales deben hacerse desde números que empiezan por **400** desde el 17 de octubre de 2026 ([BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8409)). Bloqueo400 rechaza esas llamadas y trae la regla `400` puesta de serie.
+
+También puedes bloquear cualquier otro prefijo o un número concreto.
+
+> **¿No quieres instalar nada?** Tu operadora puede ofrecerte desconectar las llamadas del rango 400. Pregúntale si ya lo hace.
+
+## Instalar
+
+1. Descarga el APK de la [última versión](https://github.com/D4vRAM369/Bloqueo400/releases/latest) y ábrelo en el teléfono. Android te pedirá permiso para instalar apps desde el navegador.
+2. Abre Bloqueo400 y pulsa **Autorizar filtro**.
+3. Elige Bloqueo400 en el diálogo de Android. Solo una app puede ser el filtro de llamadas.
+
+Cuando la tarjeta diga **Protegido**, ya está funcionando.
+
+**Actualizaciones:** la app no se conecta a Internet, así que no puede avisarte. Si quieres recibir avisos, añádela a [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.d4vram369.bloqueo400%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FD4vRAM369%2FBloqueo400%22%2C%22author%22%3A%22D4vRAM369%22%2C%22name%22%3A%22Bloqueo400%22%7D), una app que vigila las versiones nuevas en GitHub. Es opcional.
+
+## Qué puedes bloquear
+
+| Regla | Qué bloquea |
+|---|---|
+| `400` | Todos los números 400 xxx xxx |
+| `62023` | Los números 620 23x xxx |
+| `612345678` | Solo ese número |
+| `+44` | Los números del Reino Unido y de otros territorios que usan +44 |
+
+Las reglas sin `+` se aplican a números españoles, lleguen con +34 o sin él.
+
+### Una regla, muchos números
+
+Una misma empresa puede llamarte desde números que empiezan igual y acaban distinto. A mí me han llamado de Movistar desde números que empiezan por 62023: con esas 5 cifras los bloqueo de una vez.
+
+El 400 es solo para llamadas comerciales. Un prefijo de móvil, como 62023, también puede incluir a particulares. Usa **Probar un número** para comprobar tus reglas.
+
+## Privacidad
+
+- Sin permiso de Internet, contactos, SMS ni registro de llamadas.
+- Sin anuncios, analíticas ni cuentas.
+- Tus reglas se guardan solo en el teléfono. La app no guarda quién te llama.
+
+## Qué no puede hacer
+
+- **Contactos guardados:** Android no consulta al filtro cuando llama un contacto.
+- **Números ocultos:** siempre pasan.
+- **WhatsApp y otras apps:** sus llamadas no llegan al filtro.
+- **Suplantación:** la app compara el número que aparece en pantalla, no quién llama de verdad.
+
+Las llamadas rechazadas pueden seguir apareciendo en el historial del teléfono. Más detalle en [normativa y límites](info/NORMATIVA.md) y [pruebas realizadas](info/PRUEBAS.md).
 
 ## Compilar
 
-Abre esta carpeta en Android Studio, instala Android SDK 36 y utiliza JDK 17. El proyecto utiliza AGP 9.1.1 con soporte Kotlin incorporado; no necesita plugin Kotlin adicional. Gradle Wrapper 9.3.1 incluido.
+Necesitas JDK 17 y Android SDK 37.
 
 ```sh
-export ANDROID_HOME=/ruta/al/Android/Sdk
-./gradlew assembleDebug testDebugUnitTest lintDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+git clone https://github.com/D4vRAM369/Bloqueo400.git
+cd Bloqueo400
+./gradlew assembleDebug testDebugUnitTest
 ```
 
-La primera compilación necesita descargar las herramientas declaradas desde Google/Maven Central. No hay librerías de ejecución externas; JUnit se utiliza únicamente en pruebas.
+El APK queda en `app/build/outputs/apk/debug/`.
 
-## Estructura
+## Apoyar el proyecto
 
-- `MainActivity.kt`: autorización del rol, estado, edición y comprobador de reglas.
-- `RuleStore.kt`: preferencias privadas, sin copia de seguridad de la aplicación.
-- `PrefixMatcher.kt`: comparación pura, sin acceso a Android.
-- `PrefixScreeningService.kt`: respuesta inmediata local; solo entrantes, identidad visible y esquema tel. Ante error interno permite la llamada.
-- `docs/NORMATIVA.md`: revisión de fuentes oficiales y límites.
-- `docs/PRUEBAS.md`: resultados y protocolo manual.
+Bloqueo400 es gratis. Si te ahorra llamadas, puedes invitarme a un café en [Buy Me a Coffee](https://www.buymeacoffee.com/D4vRAM369) o [Ko-fi](https://ko-fi.com/d4vram369). ¿Has encontrado un fallo? [Abre una incidencia](https://github.com/D4vRAM369/Bloqueo400/issues).
 
-No se ha publicado en Google Play. Para distribuir una versión final, configura una clave privada de firma y revisa las declaraciones de privacidad y requisitos vigentes de la tienda.
+## Licencia
+
+[GPL-3.0](LICENSE). Los iconos de marcas proceden de [Simple Icons](https://simpleicons.org) y pertenecen a sus propietarios.
