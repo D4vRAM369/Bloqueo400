@@ -60,6 +60,7 @@ fun HomeScreen(
     val resources = LocalResources.current
     val focus = LocalFocusManager.current
     var adding by rememberSaveable { mutableStateOf(false) }
+    var editing by rememberSaveable { mutableStateOf<String?>(null) }
 
     fun removeWithUndo(rule: String) {
         focus.clearFocus() // The keyboard would cover "Deshacer".
@@ -122,20 +123,28 @@ fun HomeScreen(
                 timers[rule]?.let { onPut(rule, Timer(System.currentTimeMillis() + it.length, it.length), null) }
                 Unit
             }
-            RuleGroup(R.string.blocked_prefixes, prefixes, timers, now, repeat, ::removeWithUndo)
-            RuleGroup(R.string.blocked_numbers, numbers, timers, now, repeat, ::removeWithUndo)
+            RuleGroup(R.string.blocked_prefixes, prefixes, timers, now, repeat, { editing = it }, ::removeWithUndo)
+            RuleGroup(R.string.blocked_numbers, numbers, timers, now, repeat, { editing = it }, ::removeWithUndo)
             NumberTester(current, active)
         }
     }
 
-    if (adding) AddRuleSheet(
-        rules, timers.keys,
-        onAdd = { rule, length, replaces ->
-            onPut(rule, length?.let { Timer(System.currentTimeMillis() + it, it) }, replaces)
-            adding = false
-        },
-        onDismiss = { adding = false },
-    )
+    if (adding || editing != null) {
+        val old = editing
+        val close = { adding = false; editing = null }
+        AddRuleSheet(
+            rules, timers.keys,
+            onAdd = { rule, length, replaces, durationChanged ->
+                val timer = savedTimer(timers[old], durationChanged, length, System.currentTimeMillis())
+                if (old != null && old != rule) onRemove(old)
+                onPut(rule, timer, replaces)
+                close()
+            },
+            onDismiss = close,
+            editing = old,
+            timer = timers[old],
+        )
+    }
 }
 
 private fun displayRule(rule: String) =
@@ -214,17 +223,25 @@ private fun RuleGroup(
     timers: Map<String, Timer>,
     now: Long,
     onRepeat: (String) -> Unit,
+    onEdit: (String) -> Unit,
     onRemove: (String) -> Unit,
 ) {
     if (rules.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(title))
-        rules.forEach { rule -> RuleRow(rule, timers[rule], now, { onRepeat(rule) }, { onRemove(rule) }) }
+        rules.forEach { rule -> RuleRow(rule, timers[rule], now, { onRepeat(rule) }, { onEdit(rule) }, { onRemove(rule) }) }
     }
 }
 
 @Composable
-private fun RuleRow(rule: String, timer: Timer?, now: Long, onRepeat: () -> Unit, onRemove: () -> Unit) {
+private fun RuleRow(
+    rule: String,
+    timer: Timer?,
+    now: Long,
+    onRepeat: () -> Unit,
+    onEdit: () -> Unit,
+    onRemove: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val done = timer != null && now >= timer.until
     val text = blockedPattern(rule)
@@ -256,6 +273,9 @@ private fun RuleRow(rule: String, timer: Timer?, now: Long, onRepeat: () -> Unit
                     )
                 }
                 if (done) TextButton(onRepeat) { Text(stringResource(R.string.repeat)) }
+                IconButton(onEdit) {
+                    Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.edit_rule, text), Modifier.size(18.dp))
+                }
                 // Only the cross removes the rule: touching the number must be harmless.
                 IconButton(onRemove) {
                     Icon(

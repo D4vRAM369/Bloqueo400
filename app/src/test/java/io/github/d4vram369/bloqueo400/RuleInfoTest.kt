@@ -75,4 +75,12 @@ class RuleInfoTest {
         assertEquals(999 * HOUR, customLength("999", inDays = false))
         listOf("-1", "1.5", " 2", "99999999999").forEach { assertNull(it, customLength(it, inDays = false)) }
     }
+    @Test fun editingKeepsTheCountdownUnlessTheDurationChanges() {
+        val running = Timer(until = 1000, length = 900)
+        assertEquals(running, savedTimer(running, durationChanged = false, length = 900, now = 500))
+        assertEquals(Timer(500 + DAY, DAY), savedTimer(running, durationChanged = true, length = DAY, now = 500))
+        assertEquals(Timer(2000 + 900, 900), savedTimer(running, durationChanged = false, length = 900, now = 2000))
+        assertNull(savedTimer(running, durationChanged = true, length = null, now = 500))
+        assertNull(savedTimer(null, durationChanged = false, length = null, now = 500))
+    }
 }

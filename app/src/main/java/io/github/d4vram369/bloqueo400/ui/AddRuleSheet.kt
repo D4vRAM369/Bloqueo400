@@ -41,25 +41,35 @@ private val Durations = listOf<Pair<Int, Long?>>(
 fun AddRuleSheet(
     existing: Set<String>,
     temporary: Set<String>,
-    onAdd: (rule: String, length: Long?, replaces: String?) -> Unit,
+    onAdd: (rule: String, length: Long?, replaces: String?, durationChanged: Boolean) -> Unit,
     onDismiss: () -> Unit,
+    /** Rule being edited, with its timer; null when adding. */
+    editing: String? = null,
+    timer: Timer? = null,
 ) {
-    var input by rememberSaveable { mutableStateOf("") }
+    // The duration the edited rule already has: a preset, or "Other" with its number.
+    val preset = Durations.indexOfFirst { it.second == timer?.length }
+    var input by rememberSaveable { mutableStateOf(editing.orEmpty()) }
     var submitted by rememberSaveable { mutableStateOf(false) }
     // Index into Durations; 0 is "Always", the last one is "Other".
-    var choice by rememberSaveable { mutableIntStateOf(0) }
-    var custom by rememberSaveable { mutableStateOf("") }
-    var inDays by rememberSaveable { mutableStateOf(false) }
+    val startChoice = if (timer == null) 0 else if (preset > 0) preset else Durations.lastIndex
+    val startDays = timer != null && timer.length % DAY == 0L
+    val startCustom = if (startChoice == Durations.lastIndex && timer != null)
+        (timer.length / if (startDays) DAY else HOUR).toString() else ""
+    var choice by rememberSaveable { mutableIntStateOf(startChoice) }
+    var custom by rememberSaveable { mutableStateOf(startCustom) }
+    var inDays by rememberSaveable { mutableStateOf(startDays) }
     val other = choice == Durations.lastIndex
     val length = if (other) customLength(custom, inDays) else Durations[choice].second
-    val check = checkNewRule(input, existing, temporary)
+    val check = checkNewRule(input, existing - setOfNotNull(editing), temporary)
+    val durationChanged = choice != startChoice || (other && (custom != startCustom || inDays != startDays))
     val countFocus = remember { FocusRequester() }
     // The keyboard leaves little room: focusing the field also scrolls it into view.
     LaunchedEffect(other) { if (other) countFocus.requestFocus() }
     val dangerous = check is NewRule.Valid && check.needsConfirmation
 
     fun submit() {
-        if (check is NewRule.Valid && !(other && length == null)) onAdd(check.rule, length, check.replaces)
+        if (check is NewRule.Valid && !(other && length == null)) onAdd(check.rule, length, check.replaces, durationChanged)
         else submitted = true
     }
 
@@ -79,7 +89,10 @@ fun AddRuleSheet(
         ) {
             // Asked for here: the sheet is its own window, with its own focus.
             val focus = LocalFocusManager.current
-            Text(stringResource(R.string.add_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(if (editing == null) R.string.add_title else R.string.edit_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
             Text(stringResource(R.string.add_help), style = MaterialTheme.typography.bodyMedium)
             OutlinedTextField(
                 input, { input = it; submitted = false }, Modifier.fillMaxWidth(),
@@ -151,11 +164,13 @@ fun AddRuleSheet(
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
+            // Untouched, a running rule keeps its end date.
+            val keptUntil = timer?.until?.takeIf { !durationChanged && System.currentTimeMillis() < it }
             if (length != null) Text(
                 stringResource(
                     R.string.duration_until,
                     DateUtils.formatDateTime(
-                        LocalContext.current, System.currentTimeMillis() + length,
+                        LocalContext.current, keptUntil ?: (System.currentTimeMillis() + length),
                         DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME,
                     ),
                 ),
@@ -185,7 +200,15 @@ fun AddRuleSheet(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,
                 ) else ButtonDefaults.buttonColors(),
-            ) { Text(stringResource(if (dangerous) R.string.add_anyway else R.string.add)) }
+            ) { Text(
+                    stringResource(
+                        when {
+                            dangerous -> R.string.add_anyway
+                            editing != null -> R.string.save
+                            else -> R.string.add
+                        },
+                    ),
+                ) }
         }
     }
 }

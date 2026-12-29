@@ -20,6 +20,9 @@
     <string name="blocked_prefixes">Blocked prefixes</string>
     <string name="blocked_numbers">Specific numbers</string>
     <string name="remove_rule">Remove %1$s</string>
+    <string name="edit_rule">Edit %1$s</string>
+    <string name="edit_title">Edit rule</string>
+    <string name="save">Save</string>
     <string name="rule_removed">%1$s removed</string>
     <string name="undo">Undo</string>
     <string name="add">Add</string>

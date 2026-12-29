@@ -78,6 +78,8 @@ Para rachas de llamadas que duran unos días, como varios móviles que empiezan 
 2. En **Durante**, elige **1, 3, 7 o 30 días**, u **Otro** (de 1 a 999 horas, o de 1 a 365 días). **Siempre** es la opción marcada.
 3. La lista muestra el tiempo que queda.
 
+Desde la v1.3.1, el **lápiz** de cada regla permite cambiar su número o su duración. Si solo cambias el número, la cuenta atrás sigue igual.
+
 Al terminar, la regla deja de bloquear y aparece como **Terminado**. Con **Repetir** vuelve a empezar con la misma duración. Para alargarla o cambiarla, añade otra vez el mismo prefijo.
 
 El tiempo se mide con la hora del teléfono.

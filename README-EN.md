@@ -80,6 +80,8 @@ For bursts of calls that last a few days, such as several mobiles starting with 
 2. Under **For how long**, choose **1, 3, 7 or 30 days**, or **Other** (1 to 999 hours, or 1 to 365 days). **Always** is selected by default.
 3. The list shows the time left.
 
+Since v1.3.1, the **pencil** on each rule lets you change its number or duration. If you only change the number, the countdown carries on.
+
 When it ends, the rule stops blocking and shows as **Finished**. **Repeat** starts it again for the same length. To extend or change it, add the same prefix again.
 
 Time is measured with your phone's clock.

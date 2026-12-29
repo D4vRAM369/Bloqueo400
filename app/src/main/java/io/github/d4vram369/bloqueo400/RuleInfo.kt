@@ -8,6 +8,14 @@ const val DAY = 24 * HOUR
 /** A temporary rule: blocks until [until] (epoch millis); [length] is kept so it can be repeated. */
 data class Timer(val until: Long, val length: Long)
 
+/**
+ * Timer to store when saving a rule. Editing only the number keeps a running countdown;
+ * a new or finished rule, or a changed duration, starts counting now.
+ */
+fun savedTimer(old: Timer?, durationChanged: Boolean, length: Long?, now: Long): Timer? =
+    if (!durationChanged && old != null && now < old.until) old
+    else length?.let { Timer(now + it, it) }
+
 /** Rules without a timer are permanent. */
 fun activeRules(rules: Set<String>, timers: Map<String, Timer>, now: Long): Set<String> =
     rules.filterTo(mutableSetOf()) { rule -> timers[rule]?.let { now < it.until } ?: true }

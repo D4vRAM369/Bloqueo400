@@ -21,6 +21,9 @@
     <string name="blocked_prefixes">Prefijos bloqueados</string>
     <string name="blocked_numbers">Números concretos</string>
     <string name="remove_rule">Eliminar %1$s</string>
+    <string name="edit_rule">Editar %1$s</string>
+    <string name="edit_title">Editar regla</string>
+    <string name="save">Guardar</string>
     <string name="rule_removed">%1$s eliminado</string>
     <string name="undo">Deshacer</string>
     <string name="add">Añadir</string>
