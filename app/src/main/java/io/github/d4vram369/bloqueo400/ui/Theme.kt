@@ -1,6 +1,5 @@
 package io.github.d4vram369.bloqueo400.ui
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -39,5 +38,12 @@ private val Dark = darkColorScheme(
 )
 
 @Composable
-fun Bloqueo400Theme(content: @Composable () -> Unit) =
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, content = content)
+fun Bloqueo400Theme(dark: Boolean, content: @Composable () -> Unit) =
+    MaterialTheme(colorScheme = if (dark) Dark else Light, content = content)
+
+/** Amber always means "time". */
+val TimeAmber = Color(0xFFFFB454)
+val OnTimeAmber = Color(0xFF2B1700)
+
+@Composable
+fun timeText(): Color = if (MaterialTheme.colorScheme.surface.red < .5f) TimeAmber else Color(0xFF7A4A00)

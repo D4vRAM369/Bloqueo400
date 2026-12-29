@@ -40,7 +40,7 @@ private val Links = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HelpScreen(versionName: String, onBack: () -> Unit, onOpenLink: (String) -> Unit) {
+fun HelpScreen(versionName: String, onBack: () -> Unit, onOpenLink: (String) -> Unit, onOpenGuide: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -55,6 +55,7 @@ fun HelpScreen(versionName: String, onBack: () -> Unit, onOpenLink: (String) -> 
             Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            OutlinedButton(onOpenGuide, Modifier.fillMaxWidth()) { Text(stringResource(R.string.help_guide)) }
             HelpCard(R.string.help_privacy_title, R.string.help_privacy)
             HelpCard(R.string.help_contacts_title, R.string.help_contacts)
             HelpCard(R.string.help_limits_title, R.string.help_limits)

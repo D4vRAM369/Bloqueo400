@@ -34,4 +34,45 @@ class RuleInfoTest {
         assertEquals(FilterStatus.NO_RULES, filterStatus(true, true, true, 0))
         assertEquals(FilterStatus.PROTECTED, filterStatus(true, true, true, 1))
     }
+    @Test fun finishedRulesStopBeingActive() {
+        val timers = mapOf("614" to Timer(until = 1000, length = 500))
+        val rules = setOf("400", "614")
+        assertEquals(rules, activeRules(rules, timers, 999))
+        assertEquals(setOf("400"), activeRules(rules, timers, 1000))
+    }
+    @Test fun remainingTimeRoundsUp() {
+        assertEquals(Remaining(3, TimeUnitName.DAYS), remaining(3 * DAY, 0))
+        assertEquals(Remaining(2, TimeUnitName.DAYS), remaining(DAY + HOUR, 0))
+        assertEquals(Remaining(5, TimeUnitName.HOURS), remaining(4 * HOUR + 1, 0))
+        assertEquals(Remaining(1, TimeUnitName.MINUTES), remaining(1, 0))
+    }
+    @Test fun customDuration() {
+        assertEquals(36 * HOUR, customLength("36", inDays = false))
+        assertEquals(365 * DAY, customLength("365", inDays = true))
+        listOf("" to false, "0" to false, "1000" to false, "366" to true, "x" to true).forEach { (text, days) ->
+            assertNull(text, customLength(text, days))
+        }
+    }
+    @Test fun addingATemporaryRuleAgainReplacesIt() {
+        assertEquals(NewRule.Valid("+34400", false, replaces = "400"), checkNewRule("+34400", setOf("400"), setOf("400")))
+        assertEquals(NewRule.Duplicate, checkNewRule("400", setOf("400"), emptySet()))
+        val full = (500..599).map { "$it" }.toSet()
+        assertEquals(NewRule.Valid("500", false, replaces = "500"), checkNewRule("500", full, setOf("500")))
+    }
+    @Test fun finishedRuleLetsTheCallThrough() {
+        val timers = mapOf("614" to Timer(until = 1000, length = 500))
+        assertNull(PrefixMatcher.matchingRule("614024458", activeRules(setOf("614"), timers, 1000)))
+        // A permanent narrower rule keeps working after the broad temporary one ends.
+        assertEquals("61402", PrefixMatcher.matchingRule("614024458", activeRules(setOf("614", "61402"), timers, 1000)))
+    }
+    @Test fun remainingAtTheBorders() {
+        assertEquals(Remaining(24, TimeUnitName.HOURS), remaining(DAY, 0))
+        assertEquals(Remaining(60, TimeUnitName.MINUTES), remaining(HOUR, 0))
+        assertEquals(Remaining(0, TimeUnitName.MINUTES), remaining(0, 5000))
+    }
+    @Test fun customDurationBorders() {
+        assertEquals(HOUR, customLength("1", inDays = false))
+        assertEquals(999 * HOUR, customLength("999", inDays = false))
+        listOf("-1", "1.5", " 2", "99999999999").forEach { assertNull(it, customLength(it, inDays = false)) }
+    }
 }

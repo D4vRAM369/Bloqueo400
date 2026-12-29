@@ -66,4 +66,51 @@
     <string name="link_kofi" translatable="false">Ko-fi</string>
     <string name="link_no_app">No hay ninguna app para abrir el enlace</string>
     <string name="version_author">Versión %1$s · hecho por D4vRAM369</string>
+    <string name="theme_dark">Cambiar a tema oscuro</string>
+    <string name="theme_light">Cambiar a tema claro</string>
+    <string name="duration_title">Durante</string>
+    <string name="duration_forever">Siempre</string>
+    <string name="duration_1d">1 día</string>
+    <string name="duration_3d">3 días</string>
+    <string name="duration_7d">7 días</string>
+    <string name="duration_30d">30 días</string>
+    <string name="duration_other">Otro</string>
+    <string name="duration_count">Cuánto</string>
+    <string name="unit_hours">Horas</string>
+    <string name="unit_days">Días</string>
+    <string name="duration_error">De 1 a 999 horas, o de 1 a 365 días</string>
+    <string name="duration_until">Hasta: %1$s</string>
+    <string name="rule_finished">Terminado</string>
+    <string name="repeat">Repetir</string>
+    <plurals name="left_days">
+        <item quantity="one">Queda %1$d día</item>
+        <item quantity="many">Quedan %1$d días</item>
+        <item quantity="other">Quedan %1$d días</item>
+    </plurals>
+    <plurals name="left_hours">
+        <item quantity="one">Queda %1$d hora</item>
+        <item quantity="many">Quedan %1$d horas</item>
+        <item quantity="other">Quedan %1$d horas</item>
+    </plurals>
+    <plurals name="left_minutes">
+        <item quantity="one">Queda %1$d minuto</item>
+        <item quantity="many">Quedan %1$d minutos</item>
+        <item quantity="other">Quedan %1$d minutos</item>
+    </plurals>
+
+    <string name="help_guide">Ver la guía de filtros</string>
+    <string name="guide_skip">Saltar</string>
+    <string name="guide_next">Siguiente</string>
+    <string name="guide_start">Empezar</string>
+    <string name="guide_page">Página %1$d de %2$d</string>
+    <string name="guide_rejected">Rechazada</string>
+    <string name="guide_monday">Lun %1$s</string>
+    <string name="guide_thursday">Jue %1$s</string>
+    <string name="guide_1_title">Publicidad, fuera</string>
+    <string name="guide_1_body">En España, el 400 identifica llamadas comerciales. Viene bloqueado de serie.</string>
+    <string name="guide_2_title">Cuando insisten</string>
+    <string name="guide_2_body">Uno o dos días de llamadas desde la misma centralita. Bloquea el 62023 mientras dura la racha.</string>
+    <string name="guide_3_title">Cada vez, otro número</string>
+    <string name="guide_3_body">Bloquea el prefijo entero unos días y deja que se cansen.</string>
+    <string name="guide_3_warning">Un prefijo así de amplio también incluye a particulares. Tus contactos sonarán igual.</string>
 </resources>

@@ -1,5 +1,14 @@
 package io.github.d4vram369.bloqueo400.ui
 
+import android.text.format.DateUtils
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,15 +27,41 @@ import androidx.compose.ui.unit.dp
 import io.github.d4vram369.bloqueo400.*
 import io.github.d4vram369.bloqueo400.R
 
+private val Durations = listOf<Pair<Int, Long?>>(
+    R.string.duration_forever to null,
+    R.string.duration_1d to DAY,
+    R.string.duration_3d to 3 * DAY,
+    R.string.duration_7d to 7 * DAY,
+    R.string.duration_30d to 30 * DAY,
+    R.string.duration_other to null,
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddRuleSheet(existing: Set<String>, onAdd: (String) -> Unit, onDismiss: () -> Unit) {
+fun AddRuleSheet(
+    existing: Set<String>,
+    temporary: Set<String>,
+    onAdd: (rule: String, length: Long?, replaces: String?) -> Unit,
+    onDismiss: () -> Unit,
+) {
     var input by rememberSaveable { mutableStateOf("") }
     var submitted by rememberSaveable { mutableStateOf(false) }
-    val check = checkNewRule(input, existing)
+    // Index into Durations; 0 is "Always", the last one is "Other".
+    var choice by rememberSaveable { mutableIntStateOf(0) }
+    var custom by rememberSaveable { mutableStateOf("") }
+    var inDays by rememberSaveable { mutableStateOf(false) }
+    val other = choice == Durations.lastIndex
+    val length = if (other) customLength(custom, inDays) else Durations[choice].second
+    val check = checkNewRule(input, existing, temporary)
+    val countFocus = remember { FocusRequester() }
+    // The keyboard leaves little room: focusing the field also scrolls it into view.
+    LaunchedEffect(other) { if (other) countFocus.requestFocus() }
     val dangerous = check is NewRule.Valid && check.needsConfirmation
 
-    fun submit() { if (check is NewRule.Valid) onAdd(check.rule) else submitted = true }
+    fun submit() {
+        if (check is NewRule.Valid && !(other && length == null)) onAdd(check.rule, length, check.replaces)
+        else submitted = true
+    }
 
     // An unfinished prefix is not an error until the person tries to add it.
     val error = when (check) {
@@ -42,6 +77,8 @@ fun AddRuleSheet(existing: Set<String>, onAdd: (String) -> Unit, onDismiss: () -
             Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // Asked for here: the sheet is its own window, with its own focus.
+            val focus = LocalFocusManager.current
             Text(stringResource(R.string.add_title), style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.add_help), style = MaterialTheme.typography.bodyMedium)
             OutlinedTextField(
@@ -61,6 +98,69 @@ fun AddRuleSheet(existing: Set<String>, onAdd: (String) -> Unit, onDismiss: () -
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
                 // The keyboard's Done key never skips the red warning.
                 keyboardActions = KeyboardActions(onDone = { if (dangerous) defaultKeyboardAction(ImeAction.Done) else submit() }),
+            )
+            Text(stringResource(R.string.duration_title), style = MaterialTheme.typography.titleSmall)
+            Column(Modifier.selectableGroup(), Arrangement.spacedBy(6.dp)) {
+                Durations.indices.chunked(3).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        row.forEach { i ->
+                            Surface(
+                                selected = choice == i,
+                                onClick = {
+                                    choice = i
+                                    // Hiding the keyboard shows the end date under the buttons.
+                                    if (i != Durations.lastIndex) focus.clearFocus()
+                                },
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { role = Role.RadioButton },
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (choice == i) TimeAmber else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                contentColor = if (choice == i) OnTimeAmber else MaterialTheme.colorScheme.onSurface,
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(stringResource(Durations[i].first), style = MaterialTheme.typography.labelLarge)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (other) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(
+                        custom, { custom = it.filter(Char::isDigit).take(3) }, Modifier.weight(1f).focusRequester(countFocus),
+                        label = { Text(stringResource(R.string.duration_count)) },
+                        singleLine = true,
+                        isError = length == null && (submitted || custom.isNotEmpty()),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { if (dangerous) defaultKeyboardAction(ImeAction.Done) else submit() }),
+                    )
+                    SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
+                        listOf(R.string.unit_hours, R.string.unit_days).forEachIndexed { i, label ->
+                            SegmentedButton(
+                                selected = inDays == (i == 1),
+                                onClick = { inDays = i == 1 },
+                                shape = SegmentedButtonDefaults.itemShape(i, 2),
+                                icon = {},
+                            ) { Text(stringResource(label)) }
+                        }
+                    }
+                }
+                if (length == null && (submitted || custom.isNotEmpty())) Text(
+                    stringResource(R.string.duration_error),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            if (length != null) Text(
+                stringResource(
+                    R.string.duration_until,
+                    DateUtils.formatDateTime(
+                        LocalContext.current, System.currentTimeMillis() + length,
+                        DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME,
+                    ),
+                ),
+                color = timeText(),
+                style = MaterialTheme.typography.bodySmall,
             )
             Surface(
                 shape = RoundedCornerShape(16.dp),

@@ -12,7 +12,7 @@ class PrefixScreeningService : CallScreeningService() {
             val store = RuleStore(this)
             store.enabled && details.handlePresentation == TelecomManager.PRESENTATION_ALLOWED &&
                 details.handle?.scheme == "tel" &&
-                PrefixMatcher.matches(details.handle?.schemeSpecificPart, store.prefixes)
+                PrefixMatcher.matches(details.handle?.schemeSpecificPart, store.activeRules())
         } catch (_: RuntimeException) { false }
         respondToCall(details, CallResponse.Builder()
             .setDisallowCall(block).setRejectCall(block)

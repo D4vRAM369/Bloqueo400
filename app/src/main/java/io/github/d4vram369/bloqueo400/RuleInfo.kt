@@ -1,6 +1,36 @@
 package io.github.d4vram369.bloqueo400
 
 const val MAX_RULES = 100
+const val MINUTE = 60_000L
+const val HOUR = 60 * MINUTE
+const val DAY = 24 * HOUR
+
+/** A temporary rule: blocks until [until] (epoch millis); [length] is kept so it can be repeated. */
+data class Timer(val until: Long, val length: Long)
+
+/** Rules without a timer are permanent. */
+fun activeRules(rules: Set<String>, timers: Map<String, Timer>, now: Long): Set<String> =
+    rules.filterTo(mutableSetOf()) { rule -> timers[rule]?.let { now < it.until } ?: true }
+
+enum class TimeUnitName { DAYS, HOURS, MINUTES }
+data class Remaining(val count: Int, val unit: TimeUnitName)
+
+/** Rounds up, so a rule just added for 3 days reads "3 days". */
+fun remaining(until: Long, now: Long): Remaining {
+    val left = (until - now).coerceAtLeast(0)
+    fun up(size: Long) = ((left + size - 1) / size).toInt()
+    return when {
+        left > DAY -> Remaining(up(DAY), TimeUnitName.DAYS)
+        left > HOUR -> Remaining(up(HOUR), TimeUnitName.HOURS)
+        else -> Remaining(up(MINUTE), TimeUnitName.MINUTES)
+    }
+}
+
+/** The "Other" field: 1–999 hours or 1–365 days, or null. */
+fun customLength(text: String, inDays: Boolean): Long? {
+    val count = text.toIntOrNull() ?: return null
+    return if (count in 1..(if (inDays) 365 else 999)) count * (if (inDays) DAY else HOUR) else null
+}
 
 enum class RuleKind { PREFIX, NUMBER }
 
@@ -22,20 +52,26 @@ fun blockedPattern(rule: String): String =
 fun coversAllSpain(rule: String): Boolean = rule == "+34"
 
 sealed interface NewRule {
-    data class Valid(val rule: String, val needsConfirmation: Boolean) : NewRule
+    data class Valid(
+        val rule: String,
+        val needsConfirmation: Boolean,
+        /** Stored temporary rule that this one overwrites, to change its duration. */
+        val replaces: String? = null,
+    ) : NewRule
     object Invalid : NewRule
     object Duplicate : NewRule
     object LimitReached : NewRule
 }
 
-fun checkNewRule(input: String, existing: Set<String>): NewRule {
+fun checkNewRule(input: String, existing: Set<String>, temporary: Set<String> = emptySet()): NewRule {
     val rule = PrefixMatcher.rule(input) ?: return NewRule.Invalid
     // 400 and +34400 block the same calls.
     fun canonical(value: String) = spanishDigits(value) ?: value
+    val same = existing.firstOrNull { canonical(it) == canonical(rule) }
     return when {
-        existing.any { canonical(it) == canonical(rule) } -> NewRule.Duplicate
-        existing.size >= MAX_RULES -> NewRule.LimitReached
-        else -> NewRule.Valid(rule, needsConfirmation = coversAllSpain(rule))
+        same != null && same !in temporary -> NewRule.Duplicate
+        same == null && existing.size >= MAX_RULES -> NewRule.LimitReached
+        else -> NewRule.Valid(rule, needsConfirmation = coversAllSpain(rule), replaces = same)
     }
 }
 

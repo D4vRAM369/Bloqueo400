@@ -63,4 +63,48 @@
     <string name="link_obtainium">Update with Obtainium</string>
     <string name="link_no_app">No app can open this link</string>
     <string name="version_author">Version %1$s · made by D4vRAM369</string>
+    <string name="theme_dark">Switch to dark theme</string>
+    <string name="theme_light">Switch to light theme</string>
+    <string name="duration_title">For how long</string>
+    <string name="duration_forever">Always</string>
+    <string name="duration_1d">1 day</string>
+    <string name="duration_3d">3 days</string>
+    <string name="duration_7d">7 days</string>
+    <string name="duration_30d">30 days</string>
+    <string name="duration_other">Other</string>
+    <string name="duration_count">How many</string>
+    <string name="unit_hours">Hours</string>
+    <string name="unit_days">Days</string>
+    <string name="duration_error">1 to 999 hours, or 1 to 365 days</string>
+    <string name="duration_until">Until: %1$s</string>
+    <string name="rule_finished">Finished</string>
+    <string name="repeat">Repeat</string>
+    <plurals name="left_days">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="left_hours">
+        <item quantity="one">%1$d hour left</item>
+        <item quantity="other">%1$d hours left</item>
+    </plurals>
+    <plurals name="left_minutes">
+        <item quantity="one">%1$d minute left</item>
+        <item quantity="other">%1$d minutes left</item>
+    </plurals>
+
+    <string name="help_guide">See the filter guide</string>
+    <string name="guide_skip">Skip</string>
+    <string name="guide_next">Next</string>
+    <string name="guide_start">Get started</string>
+    <string name="guide_page">Page %1$d of %2$d</string>
+    <string name="guide_rejected">Rejected</string>
+    <string name="guide_monday">Mon %1$s</string>
+    <string name="guide_thursday">Thu %1$s</string>
+    <string name="guide_1_title">Sales calls, gone</string>
+    <string name="guide_1_body">In Spain, 400 numbers are sales calls. They are blocked from the start.</string>
+    <string name="guide_2_title">When they keep calling</string>
+    <string name="guide_2_body">A day or two of calls from the same switchboard. Block 62023 while it lasts.</string>
+    <string name="guide_3_title">A new number every time</string>
+    <string name="guide_3_body">Block the whole prefix for a few days and let them give up.</string>
+    <string name="guide_3_warning">A prefix this broad also includes private individuals. Your contacts will still ring.</string>
 </resources>

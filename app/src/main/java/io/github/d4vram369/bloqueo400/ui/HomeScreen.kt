@@ -1,9 +1,10 @@
 package io.github.d4vram369.bloqueo400.ui
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -13,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
@@ -20,7 +22,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -30,20 +31,30 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.d4vram369.bloqueo400.*
 import io.github.d4vram369.bloqueo400.R
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    status: FilterStatus,
+    status: (now: Long) -> FilterStatus,
     rules: Set<String>,
+    timers: Map<String, Timer>,
     enabled: Boolean,
+    dark: Boolean,
+    onToggleDark: () -> Unit,
     onAuthorize: () -> Unit,
     onEnabledChange: (Boolean) -> Unit,
-    onAdd: (String) -> Unit,
+    onPut: (rule: String, timer: Timer?, replaces: String?) -> Unit,
     onRemove: (String) -> Unit,
     onOpenHelp: () -> Unit,
 ) {
+    // Time left and finished rules must change while the screen stays open.
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(timers) {
+        while (true) { now = System.currentTimeMillis(); delay(15_000) }
+    }
+    val active = activeRules(rules, timers, now)
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
@@ -52,6 +63,7 @@ fun HomeScreen(
 
     fun removeWithUndo(rule: String) {
         focus.clearFocus() // The keyboard would cover "Deshacer".
+        val timer = timers[rule]
         onRemove(rule)
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
@@ -60,7 +72,7 @@ fun HomeScreen(
                 resources.getString(R.string.undo),
                 duration = SnackbarDuration.Long,
             )
-            if (result == SnackbarResult.ActionPerformed) onAdd(rule)
+            if (result == SnackbarResult.ActionPerformed) onPut(rule, timer, null)
         }
     }
 
@@ -74,6 +86,12 @@ fun HomeScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = onToggleDark) {
+                        Icon(
+                            painterResource(if (dark) R.drawable.ic_light else R.drawable.ic_dark),
+                            stringResource(if (dark) R.string.theme_light else R.string.theme_dark),
+                        )
+                    }
                     IconButton(onClick = onOpenHelp) {
                         Icon(painterResource(R.drawable.ic_info), stringResource(R.string.help_title))
                     }
@@ -97,15 +115,27 @@ fun HomeScreen(
                 .padding(start = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            StatusCard(status, rules.size, enabled, onAuthorize, onEnabledChange)
+            val current = status(now)
+            StatusCard(current, active.size, enabled, onAuthorize, onEnabledChange)
             val (numbers, prefixes) = rules.sorted().partition { ruleKind(it) == RuleKind.NUMBER }
-            RuleGroup(R.string.blocked_prefixes, prefixes, ::removeWithUndo)
-            RuleGroup(R.string.blocked_numbers, numbers, ::removeWithUndo)
-            NumberTester(status, rules)
+            val repeat = { rule: String ->
+                timers[rule]?.let { onPut(rule, Timer(System.currentTimeMillis() + it.length, it.length), null) }
+                Unit
+            }
+            RuleGroup(R.string.blocked_prefixes, prefixes, timers, now, repeat, ::removeWithUndo)
+            RuleGroup(R.string.blocked_numbers, numbers, timers, now, repeat, ::removeWithUndo)
+            NumberTester(current, active)
         }
     }
 
-    if (adding) AddRuleSheet(rules, onAdd = { onAdd(it); adding = false }, onDismiss = { adding = false })
+    if (adding) AddRuleSheet(
+        rules, timers.keys,
+        onAdd = { rule, length, replaces ->
+            onPut(rule, length?.let { Timer(System.currentTimeMillis() + it, it) }, replaces)
+            adding = false
+        },
+        onDismiss = { adding = false },
+    )
 }
 
 private fun displayRule(rule: String) =
@@ -178,43 +208,87 @@ fun SectionTitle(text: String) = Text(
 )
 
 @Composable
-private fun RuleGroup(title: Int, rules: List<String>, onRemove: (String) -> Unit) {
+private fun RuleGroup(
+    title: Int,
+    rules: List<String>,
+    timers: Map<String, Timer>,
+    now: Long,
+    onRepeat: (String) -> Unit,
+    onRemove: (String) -> Unit,
+) {
     if (rules.isEmpty()) return
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(title))
-        FlowRow(
-            Modifier.padding(top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            rules.forEach { rule ->
-                val text = displayRule(rule)
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        rules.forEach { rule -> RuleRow(rule, timers[rule], now, { onRepeat(rule) }, { onRemove(rule) }) }
+    }
+}
+
+@Composable
+private fun RuleRow(rule: String, timer: Timer?, now: Long, onRepeat: () -> Unit, onRemove: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val done = timer != null && now >= timer.until
+    val text = blockedPattern(rule)
+    Surface(
+        Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = if (done) Color.Transparent else colors.surfaceContainerLowest,
+        border = BorderStroke(1.dp, if (done) colors.outline else colors.outlineVariant),
+    ) {
+        Column(Modifier.padding(start = 14.dp, top = 8.dp, bottom = 10.dp, end = 4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (ruleKind(rule) == RuleKind.NUMBER) {
+                    Icon(painterResource(R.drawable.ic_phone), null, Modifier.padding(end = 10.dp).size(18.dp))
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text,
+                        color = if (done) colors.onSurfaceVariant else colors.onSurface,
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        when {
+                            timer == null -> stringResource(R.string.duration_forever)
+                            done -> stringResource(R.string.rule_finished)
+                            else -> remainingText(remaining(timer.until, now))
+                        },
+                        color = if (timer != null && !done) timeText() else colors.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                if (done) TextButton(onRepeat) { Text(stringResource(R.string.repeat)) }
+                // Only the cross removes the rule: touching the number must be harmless.
+                IconButton(onRemove) {
+                    Icon(
+                        painterResource(R.drawable.ic_close),
+                        stringResource(R.string.remove_rule, text), Modifier.size(18.dp),
+                    )
+                }
+            }
+            if (timer != null && !done && timer.length > 0) {
+                Box(
+                    Modifier.fillMaxWidth().padding(top = 6.dp, end = 10.dp).height(4.dp)
+                        .clip(CircleShape).background(TimeAmber.copy(alpha = .2f)),
                 ) {
-                    Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (ruleKind(rule) == RuleKind.NUMBER) {
-                            Icon(painterResource(R.drawable.ic_phone), null, Modifier.padding(end = 8.dp).size(18.dp))
-                        }
-                        Text(text, style = MaterialTheme.typography.labelLarge)
-                        // Only the cross removes the rule: touching the number must be harmless.
-                        Box(
-                            Modifier.size(width = 44.dp, height = 40.dp).clickable(role = Role.Button) { onRemove(rule) },
-                            Alignment.Center,
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_close),
-                                stringResource(R.string.remove_rule, text), Modifier.size(18.dp),
-                            )
-                        }
-                    }
+                    Box(
+                        Modifier.fillMaxHeight()
+                            .fillMaxWidth(((timer.until - now).toFloat() / timer.length).coerceIn(0f, 1f))
+                            .background(TimeAmber),
+                    )
                 }
             }
         }
     }
 }
+
+@Composable
+private fun remainingText(left: Remaining): String = pluralStringResource(
+    when (left.unit) {
+        TimeUnitName.DAYS -> R.plurals.left_days
+        TimeUnitName.HOURS -> R.plurals.left_hours
+        TimeUnitName.MINUTES -> R.plurals.left_minutes
+    },
+    left.count, left.count,
+)
 
 @Composable
 private fun NumberTester(status: FilterStatus, rules: Set<String>) {

@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.d4vram369.bloqueo400"
         minSdk = 29
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
     signingConfigs {
         if (keystore != null) create("release") {
