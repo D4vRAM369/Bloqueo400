@@ -72,6 +72,20 @@ In Spain, 400 is only for sales calls. A mobile prefix such as 62023 can also in
 
 Expecting a call? The switch on the card pauses your rules without deleting them.
 
+## Temporary rules (since v1.3)
+
+For bursts of calls that last a few days, such as several mobiles starting with 614 that hang up when you answer. Blocking that prefix forever would also block private individuals.
+
+1. Tap **Add** and type the prefix or number.
+2. Under **For how long**, choose **1, 3, 7 or 30 days**, or **Other** (1 to 999 hours, or 1 to 365 days). **Always** is selected by default.
+3. The list shows the time left.
+
+When it ends, the rule stops blocking and shows as **Finished**. **Repeat** starts it again for the same length. To extend or change it, add the same prefix again.
+
+Time is measured with your phone's clock.
+
+v1.3 also adds a **filter guide** (on first launch and from Help) and a button to switch between light and dark themes.
+
 ## Privacy
 
 - No Internet, contacts, SMS or call log permission.

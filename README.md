@@ -70,6 +70,20 @@ El 400 es solo para llamadas comerciales. Un prefijo de móvil, como 62023, tamb
 
 ¿Esperas una llamada? El interruptor de la tarjeta pone tus reglas en pausa sin borrarlas.
 
+## Bloqueos temporales (desde la v1.3)
+
+Para rachas de llamadas que duran unos días, como varios móviles que empiezan por 614 y cuelgan al contestar. Bloquear ese prefijo para siempre también cortaría a particulares.
+
+1. Pulsa **Añadir** y escribe el prefijo o número.
+2. En **Durante**, elige **1, 3, 7 o 30 días**, u **Otro** (de 1 a 999 horas, o de 1 a 365 días). **Siempre** es la opción marcada.
+3. La lista muestra el tiempo que queda.
+
+Al terminar, la regla deja de bloquear y aparece como **Terminado**. Con **Repetir** vuelve a empezar con la misma duración. Para alargarla o cambiarla, añade otra vez el mismo prefijo.
+
+El tiempo se mide con la hora del teléfono.
+
+La v1.3 trae además una **guía de filtros** (la primera vez y desde Ayuda) y un botón para cambiar entre tema claro y oscuro.
+
 ## Privacidad
 
 - Sin permiso de Internet, contactos, SMS ni registro de llamadas.
